@@ -1,0 +1,36 @@
+{
+    "skill_name": "Security Auditor Suite",
+    "triggers": [
+        "Analyses le code pour trouver des failles",
+        "Audit de sécurité",
+        "Security Scan",
+        "SAST"
+    ],
+    "checklist": [
+        {
+            "category": "SAST Analysis",
+            "instruction": "Analyse statique du code source. Recherche les injections SQL (PHP), les failles XSS (React/JS) et les évasions de contexte."
+        },
+        {
+            "category": "Secret Detection",
+            "instruction": "Scanne tous les fichiers pour trouver des clés API (AWS, Google, Stripe), des mots de passe ou des tokens hardcodés. REGEX ciblée: `(api_key|secret|password|token).*['\"].+['\"]`."
+        },
+        {
+            "category": "Dependency Auditor",
+            "instruction": "Analyse le fichier package.json (JS) ou composer.json (PHP). Compare les versions avec les CVE connues. Suggère `npm audit fix` si pertinent."
+        },
+        {
+            "category": "Docker Security",
+            "instruction": "Si un Dockerfile est présent : Vérifie que l'image de base n'est pas 'latest', que l'utilisateur n'est pas 'root', et que les secrets ne sont pas copiés dans l'image."
+        },
+        {
+            "category": "IaC Validator",
+            "instruction": "Si des fichiers Terraform/Ansible existent : Vérifie que les ports sensibles (22, 3389) ne sont pas ouverts au public (0.0.0.0/0)."
+        },
+        {
+            "category": "API Security (OWASP)",
+            "instruction": "Vérifie les endpoints d'API : Manque d'authentification, exposition excessive de données (Data Exposure), et manque de limitation de débit (Rate Limiting)."
+        }
+    ],
+    "output_format": "Tableau récapitulatif avec : Fichier concerné | Sévérité (High/Med/Low) | Description | Fix suggéré."
+}

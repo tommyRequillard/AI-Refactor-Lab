@@ -1,0 +1,23 @@
+{
+    "name": "old-react-app",
+    "version": "1.5.2",
+    "description": "Legacy React application",
+    "scripts": {
+        "start": "react-scripts start",
+        "build": "react-scripts build",
+        "test": "react-scripts test"
+    },
+    "dependencies": {
+        "react": "^17.0.2",
+        "react-dom": "^17.0.2",
+        "react-scripts": "4.0.3",
+        "moment": "^2.29.1",
+        "lodash": "^4.17.21",
+        "prop-types": "^15.7.2",
+        "jquery": "^3.6.0"
+    },
+    "devDependencies": {
+        "@types/react": "^17.0.0",
+        "@types/react-dom": "^17.0.0"
+    }
+}
